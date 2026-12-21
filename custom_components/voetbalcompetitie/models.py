@@ -361,13 +361,20 @@ class TeamCompetition:
         return cls(pools=pools, other_results=other)
 
     def current_pool(self) -> Pool | None:
-        """Return the pool with the next match, or else the one played in last."""
-        upcoming = [pool for pool in self.pools if pool.next_match is not None]
-        if upcoming:
-            return min(upcoming, key=lambda pool: pool.next_match or datetime.max)
-        played = [pool for pool in self.pools if pool.previous_match is not None]
-        if played:
-            return max(played, key=lambda pool: pool.previous_match or datetime.min)
+        """Return the pool with the next match, or else the one played in last.
+
+        League pools come first: a cup round (often a knock-out with an empty table)
+        would otherwise hide the league standing whenever it has the earliest next
+        match. A cup pool is only current when the team has no league pool in play.
+        """
+        league = [pool for pool in self.pools if not pool.is_cup]
+        for group in (league, self.pools):
+            upcoming = [pool for pool in group if pool.next_match is not None]
+            if upcoming:
+                return min(upcoming, key=lambda pool: pool.next_match or datetime.max)
+            played = [pool for pool in group if pool.previous_match is not None]
+            if played:
+                return max(played, key=lambda pool: pool.previous_match or datetime.min)
         return self.pools[-1] if self.pools else None
 
 

@@ -67,6 +67,27 @@ def test_current_pool() -> None:
     assert TeamCompetition.from_api({}).current_pool() is None
 
 
+def test_current_pool_league_before_cup() -> None:
+    """A cup round never hides the league standing, even with the earlier next match."""
+    data = load_fixture("team_competition.json")
+    cup = {
+        "CompetitionKind": "TROPHY_COMPETITION",
+        "ClassName": "Beker",
+        "PoolId": 2003,
+        "PoolName": "B7",
+        "SortOrder": 2,
+        "NextMatchDate": "2026-11-14T08:30:00+0100",
+        "PreviousMatchDate": None,
+    }
+    data["Pool"].append(cup)
+    assert TeamCompetition.from_api(data).current_pool().id == 2002
+    # Between league phases: the league pool played in last, not the cup round.
+    data["Pool"][1]["NextMatchDate"] = None
+    assert TeamCompetition.from_api(data).current_pool().id == 2002
+    # A team in the cup only.
+    assert TeamCompetition.from_api({"Pool": [cup]}).current_pool().id == 2003
+
+
 def test_clubs_teams_facility() -> None:
     """Towns are written normally; the address is complete."""
     clubs = parse_clubs(load_fixture("clubs.json"))
