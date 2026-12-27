@@ -18,14 +18,14 @@
       },
       "reauth_confirm": {
         "title": "Log in again",
-        "description": "The voetbal.nl session of {email} has ended. Enter the password to continue.",
+        "description": "The voetbal.nl session of {email} has ended. Enter the password to continue.\n\nPasswords from before 18 December 2026 no longer work: after a cyber incident at Sportlink, everyone has to set a new one. If you haven't done so yet, choose **Wachtwoord vergeten** in the voetbal.nl app first.",
         "data": {
           "password": "Password"
         }
       }
     },
     "error": {
-      "invalid_auth": "Wrong email address or password.",
+      "invalid_auth": "Wrong email address or password. Passwords from before 18 December 2026 no longer work: set a new one with 'Wachtwoord vergeten' in the voetbal.nl app, then log in here with it.",
       "cannot_connect": "Could not reach voetbal.nl. Try again later."
     },
     "abort": {

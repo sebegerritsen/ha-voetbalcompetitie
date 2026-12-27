@@ -18,14 +18,14 @@
       },
       "reauth_confirm": {
         "title": "Opnieuw inloggen",
-        "description": "De voetbal.nl-sessie van {email} is verlopen. Vul het wachtwoord in om verder te gaan.",
+        "description": "De voetbal.nl-sessie van {email} is verlopen. Vul het wachtwoord in om verder te gaan.\n\nWachtwoorden van vóór 18 december 2026 werken niet meer: na een cyberincident bij Sportlink moet iedereen een nieuw wachtwoord instellen. Heb je dat nog niet gedaan, kies dan eerst **Wachtwoord vergeten** in de voetbal.nl-app.",
         "data": {
           "password": "Wachtwoord"
         }
       }
     },
     "error": {
-      "invalid_auth": "Onjuist e-mailadres of wachtwoord.",
+      "invalid_auth": "Onjuist e-mailadres of wachtwoord. Wachtwoorden van vóór 18 december 2026 werken niet meer: stel een nieuw in via 'Wachtwoord vergeten' in de voetbal.nl-app en log daarmee hier in.",
       "cannot_connect": "Kan voetbal.nl niet bereiken. Probeer het later opnieuw."
     },
     "abort": {

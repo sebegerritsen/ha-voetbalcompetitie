@@ -107,11 +107,11 @@ Requires Home Assistant 2025.12 or newer.
 
 [![Open your Home Assistant instance and open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=sebegerritsen&repository=ha-voetbalcompetitie&category=integration)
 
-1. **HACS** (since Home Assistant 2026.11 part of the built-in *Marketplace*): add
-   `https://github.com/sebegerritsen/ha-voetbalcompetitie` as a custom repository of type *Integration*,
-   install **Voetbalcompetitie** and restart Home Assistant. **Manually:** copy
-   `custom_components/voetbalcompetitie` into the `custom_components` folder of your configuration and
-   restart.
+1. **HACS** (since Home Assistant 2026.11 part of the built-in *Marketplace*): search for
+   **Voetbalcompetitie** (or use the button above), install it and restart Home Assistant. If it doesn't
+   show up, first add `https://github.com/sebegerritsen/ha-voetbalcompetitie` as a custom repository of type
+   *Integration*. **Manually:** copy `custom_components/voetbalcompetitie` into the `custom_components`
+   folder of your configuration and restart.
 2. **Settings → Devices & services → Add integration → Voetbalcompetitie**, and log in with your voetbal.nl
    account. If the account follows teams in the app, you can pick those right away. A brand-new account
    must first be opened once in the voetbal.nl app, which asks a few details (name, date of birth) before
@@ -121,6 +121,17 @@ Requires Home Assistant 2025.12 or newer.
 
 One login serves all teams of that account. If the session ever ends, Home Assistant asks you to log in
 again.
+
+### Login refused since December 2026?
+
+After a cyber incident at Sportlink, which runs the voetbal.nl app, all sessions ended and every password
+from before 18 December 2026 stopped working ([KNVB notice](https://www.knvb.nl/node/72692), in Dutch). The
+integration then has no data and asks you to log in again, but your old password is refused. To fix it:
+
+1. In the voetbal.nl app, choose *Wachtwoord vergeten* on the login screen and set a new password through
+   the link in the email.
+2. In Home Assistant, go to **Settings → Devices & services → Voetbalcompetitie** and log in again with the
+   new password. Your teams, clubs and settings are kept.
 
 ## How it works, and the catch
 
